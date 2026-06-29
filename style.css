@@ -1,0 +1,174 @@
+/* ===========================================================================
+   style.css  —  visual compartilhado pelas telas de login, cadastro e painel
+   As cores ficam em "variáveis" (:root) para facilitar a personalização.
+   =========================================================================== */
+
+:root {
+  /* Cores */
+  --cor-fundo-1:        #eef2f9;
+  --cor-fundo-2:        #dde6f3;
+  --cor-tinta:          #ffffff;   /* Modificado para BRANCO para o efeito Glassmorphism */
+  --cor-suave:          #e2e8f0;   /* Modificado para um cinza bem claro para o subtítulo */
+  --cor-primaria:       #3b5bdb;
+  --cor-primaria-forte: #2f49b0;
+  --cor-borda:          rgba(255, 255, 255, 0.25); /* Borda sutil de vidro */
+  --cor-card:           rgba(255, 255, 255, 0.15); /* Fundo translúcido do cartão */
+  --cor-erro:           #ff8787;   /* Ajustado o contraste para fundo escuro */
+  --cor-erro-bg:        rgba(220, 38, 38, 0.2);
+  --cor-ok:             #4ade80;   /* Ajustado o contraste para fundo escuro */
+  --cor-ok-bg:          rgba(21, 128, 61, 0.2);
+
+  /* Medidas */
+  --raio:   14px;
+  --sombra: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  color: var(--cor-tinta);
+  
+  /* Corrigido para a extensão da imagem real do seu projeto (.jpeg) */
+  background-image: linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.4)), url('ana.jpeg');
+  
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+/* Cartão central com efeito de vidro fosco (Glassmorphism) */
+.cartao {
+  width: 100%;
+  max-width: 400px;
+  background: var(--cor-card);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+  padding: 36px 32px;
+  
+  /* O efeito de desfoque do vidro */
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Marca / logo simples no topo */
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+.marca .ponto {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--cor-primaria);
+  flex-shrink: 0;
+}
+.marca span { 
+  font-family: "Sora", system-ui, sans-serif;
+  font-weight: 600; 
+  letter-spacing: .2px; 
+  font-size: 1.1rem;
+  color: #ffffff;
+}
+
+h1 {
+  font-family: "Sora", system-ui, sans-serif;
+  font-size: 1.5rem;
+  margin-bottom: 6px;
+  color: #ffffff;
+}
+.subtitulo {
+  color: var(--cor-suave);
+  font-size: .92rem;
+  margin-bottom: 24px;
+}
+
+/* Campos do formulário */
+.campo { margin-bottom: 16px; }
+.campo label {
+  display: block;
+  font-size: .85rem;
+  font-weight: 500;
+  margin-bottom: 6px;
+  color: #ffffff;
+}
+.campo input {
+  width: 100%;
+  padding: 12px 14px;
+  font-size: .95rem;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.9); /* Inputs levemente opacos para facilitar a leitura da digitação */
+  color: #14233b; /* Texto digitado em cor escura para contraste */
+  transition: border-color .15s, box-shadow .15s;
+}
+.campo input:focus {
+  outline: none;
+  border-color: var(--cor-primaria);
+  box-shadow: 0 0 0 3px rgba(59, 91, 219, 0.3);
+}
+
+/* Botão principal */
+.botao {
+  width: 100%;
+  padding: 12px 16px;
+  font-size: .98rem;
+  font-weight: 600;
+  color: #fff;
+  background: var(--cor-primaria);
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  margin-top: 4px;
+  transition: background .15s;
+}
+.botao:hover    { background: var(--cor-primaria-forte); }
+.botao:disabled { opacity: .6; cursor: not-allowed; }
+
+/* Link no rodapé do cartão (ir para cadastro / login) */
+.rodape-link {
+  margin-top: 20px;
+  text-align: center;
+  font-size: .9rem;
+  color: var(--cor-suave);
+}
+.rodape-link a {
+  color: #63e6be; /* Cor turquesa/verde claro para destacar o link sobre o fundo escuro */
+  font-weight: 600;
+  text-decoration: none;
+}
+.rodape-link a:hover { text-decoration: underline; }
+
+/* Caixa de mensagem (erro ou sucesso). Fica escondida até existir mensagem. */
+.mensagem {
+  margin-bottom: 16px;
+  padding: 11px 14px;
+  border-radius: 10px;
+  font-size: .88rem;
+  display: none;
+  backdrop-filter: blur(4px);
+}
+.mensagem.erro    { display: block; background: var(--cor-erro-bg); color: var(--cor-erro); border: 1px solid rgba(220, 38, 38, 0.3); }
+.mensagem.sucesso { display: block; background: var(--cor-ok-bg);   color: var(--cor-ok);   border: 1px solid rgba(21, 128, 61, 0.3); }
+
+/* Caixa de informação do painel (área logada) */
+.painel-info {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--cor-borda);
+  border-radius: 10px;
+  padding: 16px;
+  margin-bottom: 20px;
+  font-size: .92rem;
+  color: var(--cor-suave);
+  word-break: break-all;
+}
+.painel-info strong { color: #ffffff; }
